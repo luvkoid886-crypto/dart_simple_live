@@ -24,9 +24,10 @@ jobs:
           flutter-version: "3.38.x"
           cache: true
 
-      - name: Pin auto_orientation_v2 for AGP compatibility
+      - name: Pin plugins broken on AGP 8.9
         run: |
           sed -i 's/auto_orientation_v2: \^2.3.6/auto_orientation_v2: 2.3.6/' simple_live_app/pubspec.yaml
+          sed -i 's/dynamic_color: \^1.8.1/dynamic_color: 1.8.1/' simple_live_app/pubspec.yaml
 
       - name: Generate temporary V1+V2 release keystore
         run: |
