@@ -13,17 +13,19 @@ class HomeListView extends StatelessWidget {
   HomeListController get controller => Get.find<HomeListController>(tag: tag);
   @override
   Widget build(BuildContext context) {
-    var c = MediaQuery.of(context).size.width ~/ 200;
+    var c = MediaQuery.of(context).size.width ~/ 320;
     if (c < 2) {
       c = 2;
+    } else if (c > 4) {
+      c = 4;
     }
     return KeepAliveWrapper(
       child: PageGridView(
         pageController: controller,
         padding: AppStyle.edgeInsetsA12,
         firstRefresh: true,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
+        mainAxisSpacing: 14,
+        crossAxisSpacing: 14,
         crossAxisCount: c,
         itemBuilder: (_, i) {
           var item = controller.list[i];
