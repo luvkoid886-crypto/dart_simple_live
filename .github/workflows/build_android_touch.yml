@@ -31,15 +31,16 @@ jobs:
 
       - name: Generate temporary V1+V2 release keystore
         run: |
+          KEYSTORE_PATH="$(pwd)/simple_live_app/android/app/temp-release.jks"
           keytool -genkeypair -v \
-            -keystore simple_live_app/android/temp-release.jks \
+            -keystore "$KEYSTORE_PATH" \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -alias simplelive \
             -storepass simplelive123 \
             -keypass simplelive123 \
             -dname "CN=SimpleLiveLocal, O=Local, C=CN"
-          cat > simple_live_app/android/key.properties <<'EOF'
-          storeFile=temp-release.jks
+          cat > simple_live_app/android/key.properties <<EOF
+          storeFile=$KEYSTORE_PATH
           storePassword=simplelive123
           keyPassword=simplelive123
           keyAlias=simplelive
